@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AAIF 深圳社区的中文项目架构图谱。用 10 张卡片、原理拆解与协作实例，了解 MCP、A2A、Goose 等开源项目。">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>AAIF 项目架构图谱 · 深圳社区</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    try { if (localStorage.getItem('aaif-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
+  </script>
+  <script defer src="./projects.js"></script>
+  <script defer src="./graphics.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#projects">跳到项目卡片</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#top" aria-label="AAIF 深圳社区首页">
+        <img src="./assets/mark.svg" alt="" width="36" height="36">
+        <strong>AAIF</strong><span>深圳社区</span>
+      </a>
+      <nav aria-label="主导航">
+        <a class="home" href="#top" aria-current="page">项目图谱</a>
+        <a href="#example" class="example">协作示例</a>
+        <a class="official" href="https://aaif.io/projects" target="_blank" rel="noopener noreferrer">AAIF 官网<i data-icon="external"></i></a>
+        <span class="separator"></span>
+        <a class="repo" href="https://github.com/aaif-shenzhen/aaif-project-architecture" target="_blank" rel="noopener noreferrer" aria-label="本站 GitHub 仓库"><i data-icon="github"></i><span>GitHub</span></a>
+        <button id="theme" type="button" aria-label="切换深色模式"><i data-icon="moon"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap banner">
+        <div class="intro">
+          <div class="eyebrow" lang="en">Agentic AI Foundation</div>
+          <h1 id="title"><span>AAIF</span> 项目架构图谱</h1>
+          <p>用 10 张架构卡片，读懂 AI 智能体开源项目的核心原理与应用场景。</p>
+        </div>
+        <img class="illustration" src="./assets/architecture.svg" width="660" height="288" alt="" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="wrap library" id="projects" aria-label="开源项目">
+      <div class="toolbar">
+        <div id="filters" role="group" aria-label="按项目类别筛选"></div>
+        <div class="search">
+          <i data-icon="search"></i>
+          <input type="search" id="query" placeholder="搜索项目或能力" aria-label="搜索项目或能力" autocomplete="off" maxlength="120">
+          <kbd aria-hidden="true">/</kbd>
+          <button id="clear" hidden aria-label="清空搜索" type="button"><i data-icon="close"></i></button>
+        </div>
+      </div>
+      <p class="sr-only" id="status" role="status"></p>
+      <div id="cards"></div>
+      <section id="empty" hidden>
+        <i data-icon="search"></i>
+        <h2>没有找到匹配的项目</h2>
+        <p>试试“工具”“模型”或“测试”，也可以清除当前筛选。</p>
+        <button type="button" id="reset">显示全部项目</button>
+      </section>
+      <noscript>请开启 JavaScript 查看交互卡片，也可前往 <a href="https://aaif.io/projects">AAIF 官方项目目录</a>。</noscript>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>AAIF 深圳社区整理 · <a href="https://aaif.io/projects" target="_blank" rel="noopener noreferrer">资料来自 AAIF 与各项目官方文档<i data-icon="external"></i></a></div>
+      <a href="#top">回到顶部<i data-icon="up"></i></a>
+    </div>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-bar">
+      <span id="detail-label"></span>
+      <button type="button" id="copy" aria-label="复制当前链接" title="复制当前链接"><i data-icon="link"></i><span aria-live="polite">复制链接</span></button>
+      <button type="button" id="close" aria-label="关闭详情" autofocus><i data-icon="close"></i></button>
+    </div>
+    <div id="detail-body"></div>
+  </dialog>
+</body>
+</html>

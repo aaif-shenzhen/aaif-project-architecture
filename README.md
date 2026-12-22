@@ -1,0 +1,35 @@
+# AAIF 项目架构图谱
+
+[浏览架构卡片](https://aaif-shenzhen.github.io/aaif-project-architecture/) · [从修复一次失败的测试看项目协作](https://aaif-shenzhen.github.io/aaif-project-architecture/#example)
+
+AAIF 深圳社区整理的中文入门指南。每张卡片配有简化架构图，展开后可查看工作原理、使用场景、相近项目的区别和一手资料。支持搜索、按类别筛选、深色模式和详情链接分享。
+
+| 类别 | 项目 | 解决的问题 |
+| --- | --- | --- |
+| 交互协议 | [MCP](https://aaif-shenzhen.github.io/aaif-project-architecture/#mcp) | 如何让 AI 应用访问外部工具和数据？ |
+| 交互协议 | [A2A](https://aaif-shenzhen.github.io/aaif-project-architecture/#a2a) | 如何把任务交给另一个智能体？ |
+| 智能体应用 | [Goose](https://aaif-shenzhen.github.io/aaif-project-architecture/#goose) | 如何让模型使用本地工具完成任务？ |
+| 开发规范 | [AGENTS.md](https://aaif-shenzhen.github.io/aaif-project-architecture/#agents) | 如何告诉编程助手项目的构建方式和工作约定？ |
+| 开发规范 | [Agent Skills](https://aaif-shenzhen.github.io/aaif-project-architecture/#skills) | 如何让助手复用一套工作流程？ |
+| 交互协议 | [Open Responses](https://aaif-shenzhen.github.io/aaif-project-architecture/#responses) | 如何用统一格式与不同模型服务交互？ |
+| 网关治理 | [Agent Router](https://aaif-shenzhen.github.io/aaif-project-architecture/#router) | 如何基于 Envoy 分配模型请求和使用配额？ |
+| 网关治理 | [agentgateway](https://aaif-shenzhen.github.io/aaif-project-architecture/#gateway) | 如何统一管理对模型、工具和智能体的访问？ |
+| 运行与评测 | [OpenSandbox](https://aaif-shenzhen.github.io/aaif-project-architecture/#sandbox) | 在哪里隔离运行生成的代码？ |
+| 运行与评测 | [OpenEnv](https://aaif-shenzhen.github.io/aaif-project-architecture/#openenv) | 如何让智能体在可重复的环境里训练和评测？ |
+
+## 开发与发布
+
+站点使用原生 HTML、CSS、JavaScript 和 SVG，无需构建。直接打开 `index.html` 即可预览。也可在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 后访问 [本地站点](http://127.0.0.1:8000/)。
+
+- `projects.js` 保存项目介绍、步骤、示例、架构节点和来源。
+- `graphics.js` 绘制架构图和界面图标。
+- `app.js` 管理筛选、搜索和详情视图。
+- `styles.css` 管理响应式布局与主题。
+
+GitHub Pages 从 `main` 分支根目录发布。提交到该分支后由 GitHub 自动更新。
+
+## 资料与许可
+
+项目名单和各项目标识来自 [AAIF 项目目录](https://aaif.io/projects) 所列的公开资源。每个项目的详情页均链接到项目官方资料和代码仓库。分类、架构简图与协作示例由社区为帮助理解而整理，具体能力和兼容性以各项目文档为准。
+
+站点代码使用 [MIT 许可证](LICENSE)。各项目名称、商标及标识归相应权利人所有。
