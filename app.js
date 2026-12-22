@@ -7,6 +7,7 @@ const copy = byId('copy');
 const originalTitle = document.title;
 let category = '';
 let copyTimeout;
+let returnHash = '';
 
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
@@ -145,13 +146,17 @@ function route() {
   dialog.dataset.color = project?.color || 'blue';
   byId('detail-body').innerHTML = project ? projectView(project) : exampleView();
   resetCopy();
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    const active = document.activeElement;
+    returnHash = active.closest('#stack') ? '#architecture' : active.closest('#projects') ? '#projects' : '';
+    dialog.showModal();
+  }
   dialog.scrollTop = 0;
   byId('close').focus({preventScroll:true});
 }
 
 function dismiss() {
-  history.replaceState(null, '', location.pathname + location.search);
+  history.replaceState(null, '', location.pathname + location.search + returnHash);
   route();
 }
 byId('close').onclick = dismiss;

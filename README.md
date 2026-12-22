@@ -1,8 +1,10 @@
 # AAIF 项目架构图谱
 
-[浏览架构卡片](https://aaif-shenzhen.github.io/aaif-project-architecture/) · [从修复一次失败的测试看项目协作](https://aaif-shenzhen.github.io/aaif-project-architecture/#example)
+[浏览技术栈全景图](https://aaif-shenzhen.github.io/aaif-project-architecture/#architecture) · [查看项目卡片](https://aaif-shenzhen.github.io/aaif-project-architecture/#projects) · [从修复一次失败的测试看项目协作](https://aaif-shenzhen.github.io/aaif-project-architecture/#example)
 
 AAIF 深圳社区整理的中文入门指南。每张卡片配有简化架构图，展开后可查看工作原理、使用场景、相近项目的区别和一手资料。支持搜索、按类别筛选、深色模式和详情链接分享。
+
+总图以 Goose 为智能体应用示例，按职责展示指令与技能、智能体应用、交互协议、运行与评测、网关治理。实线表示能力之间的联系，虚线表示可选代理。图示不要求同时部署全部项目，也不代表 Goose 原生集成了图中所有协议。点选节点即可查看相应项目的详细说明。
 
 | 类别 | 项目 | 解决的问题 |
 | --- | --- | --- |
@@ -24,6 +26,7 @@ AAIF 深圳社区整理的中文入门指南。每张卡片配有简化架构图
 - `projects.js` 保存项目介绍、步骤、示例、架构节点和来源。
 - `graphics.js` 绘制架构图和界面图标。
 - `app.js` 管理筛选、搜索和详情视图。
+- `stack.js` 和 `stack.css` 负责交互式总图、项目关系提示与放大查看。
 - `styles.css` 管理响应式布局与主题。
 
 GitHub Pages 从 `main` 分支根目录发布。提交到该分支后由 GitHub 自动更新。
@@ -33,3 +36,5 @@ GitHub Pages 从 `main` 分支根目录发布。提交到该分支后由 GitHub 
 项目名单和各项目标识来自 [AAIF 项目目录](https://aaif.io/projects) 所列的公开资源。每个项目的详情页均链接到项目官方资料和代码仓库。分类、架构简图与协作示例由社区为帮助理解而整理，具体能力和兼容性以各项目文档为准。
 
 站点代码使用 [MIT 许可证](LICENSE)。各项目名称、商标及标识归相应权利人所有。
+
+页头使用 [AAIF 官方品牌素材包](https://aaif.io/brand) 的黑白两版主标识，链接到基金会官网。AAIF 名称与标识为 Linux Foundation 的注册商标。英文字体 [Instrument Sans](https://github.com/google/fonts/tree/main/ofl/instrumentsans) 使用 [SIL Open Font License 1.1](assets/InstrumentSans-OFL.txt)。
