@@ -33,7 +33,7 @@ GitHub Pages 从 `main` 分支根目录发布。提交到该分支后由 GitHub 
 
 ## 资料与许可
 
-项目名单和各项目标识来自 [AAIF 项目目录](https://aaif.io/projects) 所列的公开资源。每个项目的详情页均链接到项目官方资料和代码仓库。分类、架构简图与协作示例由社区为帮助理解而整理，具体能力和兼容性以各项目文档为准。
+项目名单和各项目标识来自 [AAIF 项目目录](https://aaif.io/projects) 所列的公开资源。OpenEnv 使用其[官方文档的小尺寸 SVG 图标](https://github.com/openenv/OpenEnv/blob/main/docs/pages/favicon.svg)。每个项目的详情页均链接到项目官方资料和代码仓库。分类、架构简图与协作示例由社区为帮助理解而整理，具体能力和兼容性以各项目文档为准。
 
 站点代码使用 [MIT 许可证](LICENSE)。各项目名称、商标及标识归相应权利人所有。
 

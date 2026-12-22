@@ -1,5 +1,6 @@
 const byId = id => document.getElementById(id);
 const lookup = id => projects.find(p => p.id === id);
+const projectLogo = id => `./assets/${lookup(id).logo || id + '.png'}`;
 const filters = byId('filters');
 const query = byId('query');
 const dialog = byId('detail');
@@ -29,7 +30,7 @@ const source = p => `<a class="github" href="https://github.com/${p.repo}"
 
 function heading(p, detail = false) {
   return `<div class="identity">
-    <img src="./assets/${p.id}.png" alt="" width="44" height="44">
+    <img src="${projectLogo(p.id)}" alt="" width="44" height="44">
     <div><h2 ${detail ? 'id="detail-title"' : ''}>${p.name}</h2><span lang="en">${p.subtitle}</span></div>
     <span class="badge">${p.tag}</span>
   </div>`;
@@ -126,7 +127,7 @@ function exampleView() {
     <ol class="steps scenario">${scenario.map(([name, text, ids]) => `
       <li><h4>${name}</h4><p>${text}</p>
         <div class="chips">${ids.map(id => `
-          <a href="#${id}"><img width="18" height="18" src="./assets/${id}.png" alt="">${lookup(id).name}${icon('arrow',14)}</a>
+          <a href="#${id}"><img width="18" height="18" src="${projectLogo(id)}" alt="">${lookup(id).name}${icon('arrow',14)}</a>
         `).join('')}</div>
       </li>`).join('')}</ol>`;
 }

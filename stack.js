@@ -22,7 +22,7 @@ const roles = {
 function mapNode(id) {
   const p = lookup(id);
   return `<a class="map-node" href="#${id}" data-id="${id}" aria-label="${p.name}，${roles[id][0]}，查看架构详解">
-    <img src="./assets/${id}.png" width="32" height="32" alt="">
+    <img src="${projectLogo(id)}" width="32" height="32" alt="">
     <span><strong>${p.name}</strong><small>${roles[id][0]}</small></span>
     ${icon('external',15)}
   </a>`;
@@ -53,7 +53,7 @@ map.innerHTML = `
   <section class="agent">
     ${groupLabel(2, '智能体应用', '示例')}
     <a class="map-node core" href="#goose" data-id="goose" aria-label="Goose，智能体应用示例，查看架构详解">
-      <span class="core-name"><img src="./assets/goose.png" width="42" height="42" alt="">${lookup('goose').name}</span>
+      <span class="core-name"><img src="${projectLogo('goose')}" width="42" height="42" alt="">${lookup('goose').name}</span>
       <span>接收并规划任务</span>
       <span class="loop">规划 ${icon('arrow',15)} 执行 ${icon('arrow',15)} 观察 <b aria-hidden="true">↺</b></span>
       ${icon('external',17)}

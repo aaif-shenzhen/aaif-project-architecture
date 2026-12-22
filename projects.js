@@ -160,7 +160,7 @@ const projects = [
     repo: 'opensandbox-group/OpenSandbox', docs: 'https://open-sandbox.ai/'
   },
   {
-    id: 'openenv', name: 'OpenEnv', subtitle: 'Agent Training Environments',
+    id: 'openenv', name: 'OpenEnv', logo: 'openenv.svg', subtitle: 'Agent Training Environments',
     group: '运行与评测', tag: '训练评测', color: 'teal',
     summary: '让智能体在可重复的任务环境里尝试操作，通过观察和奖励反馈来训练或评测能力。',
     keywords: '强化学习 RL 评估',
