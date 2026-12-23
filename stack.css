@@ -24,6 +24,7 @@
 .catalog-heading { margin:4px 0 19px; }
 .map-hint, .legend, #stack figcaption { color:var(--sub); font-size:13px; }
 .map-tools { gap:22px; margin-left:auto; }
+#architecture .language { display:none; }
 .legend { gap:8px; }
 .legend::before { content:""; width:27px; border-top:1.6px solid var(--wire); }
 .legend.optional::before { border-top:1.6px dashed var(--wire); }
@@ -87,6 +88,7 @@
   padding-top:14px; margin-top:5px; font-size:13px; width:92%;
 }
 .loop svg, .loop b { color:var(--coral); }
+:root:lang(en) .loop { width:100%; gap:5px; }
 .loop b { font:20px/1 Arial,sans-serif; }
 .services { --rail:66%; position:relative; }
 .protocol { display:grid; grid-template-columns:minmax(0,1fr) 14% 27%; align-items:center; height:var(--lane); position:relative; }
@@ -156,6 +158,8 @@
   .endpoint { font-size:13px; gap:6px; }
 }
 @media (min-width:881px) and (max-width:1080px) {
+  :root:lang(en) .loop { gap:3px; }
+  :root:lang(en) #stack-map .guide h3 { font-size:14px; }
   #stack { --inset:16px; --base-gap:10px; --lane:59px; }
   #stack-map { grid-template-columns:21fr 5fr 23fr 5fr 46fr; grid-template-rows:auto 35px auto; }
   .map-node { padding-inline:9px; gap:7px; }
@@ -187,6 +191,7 @@
   .pair .map-node { padding-block:8px; }
 }
 @media (max-width:880px) {
+  :root:lang(en) #stack-map .services h3::after, :root:lang(en) #stack-map .services h3::before { left:117px; }
   #stack, #wide #stack { --lane:58px; --inset:18px; --base-gap:12px; }
   .map-top { padding-block:12px; gap:10px; }
   .map-tools { gap:13px; }
@@ -219,6 +224,13 @@
   #stack figcaption svg { margin-top:2px; }
 }
 @media (max-width:680px) {
+  #wide .map-hint, :root:lang(en) .map-hint { display:none; }
+  :root:lang(en) .guide h3 { line-height:1.05; }
+  :root:lang(en) .loop { gap:3px; }
+  :root:lang(en) .loop b { display:none; }
+  :root:lang(en) .endpoint { font-size:11px; gap:3px; }
+  :root:lang(en) .protocol .map-node { padding-block:4px; }
+  :root:lang(en) .protocol .map-node small { margin-top:1px; }
   .overview { margin-top:16px; }
   .map-top h2, .catalog-heading { font-size:18px; }
   #stack, #wide #stack { --inset:13px; --heading:29px; --lane:48px; --gap:7px; --base-gap:9px; }
@@ -263,6 +275,10 @@
   .pair .map-node { padding-inline:6px; }
 }
 @media(max-width:390px) {
+  :root:lang(en) #stack-map h3 { font-size:12px; gap:4px; }
+  :root:lang(en) .endpoint { font-size:10.5px; }
+  :root:lang(en) .map-node.core { padding-inline:3px; }
+  :root:lang(en) .loop svg { width:9px; }
   #stack, #wide #stack { --inset:10px; --base-gap:6px; }
   #stack-map h3 small { font-size:10px; }
   .agent h3 small { display:none; }
@@ -277,6 +293,11 @@
   .endpoint { font-size:11px; gap:4px; }
 }
 @media(max-width:355px) {
+  :root:lang(en) #stack-map .guide h3 { font-size:11px; gap:3px; }
+  #wide .map-tools { gap:5px; }
+  #wide #expand span, :root:lang(en) .endpoint svg { display:none; }
+  :root:lang(en) .map-node small { font-size:10px; }
+  :root:lang(en) .loop { font-size:10px; }
   .pair .map-node:not(.core) img, .map-hint { display:none; }
   .pair .map-node { justify-content:center; }
   .map-node strong, .pair .map-node strong { font-size:12px; }

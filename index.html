@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从指令、智能体到模型、工具和运行环境，一张可交互的技术栈总图串起 AAIF 10 个开源项目。点击节点查看工作原理和应用示例。">
+  <meta name="description" content="Explore the AI agent stack through 10 AAIF projects. Follow the interactive map to see how agents use tools, call models and work together.">
   <meta name="theme-color" content="#ffffff">
-  <title>AAIF 项目架构图谱 · 深圳社区</title>
+  <title>AAIF Project Architecture · Shenzhen Community</title>
   <link rel="icon" type="image/svg+xml" href="./assets/network.svg">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./stack.css">
@@ -13,29 +13,36 @@
     try { if (localStorage.getItem('aaif-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
   </script>
   <script defer src="./projects.js"></script>
+  <script defer src="./locales/en.js"></script>
+  <script defer src="./locales/zh.js"></script>
   <script defer src="./graphics.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./stack.js"></script>
+  <script defer src="./i18n.js"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#projects">跳到项目卡片</a>
+  <a class="skip" href="#projects" data-text="skip">Skip to projects</a>
   <header>
     <div class="wrap topbar">
       <div class="brand">
-        <a href="https://aaif.io/" aria-label="访问 Agentic AI Foundation 官网" target="_blank" rel="noopener noreferrer">
+        <a href="https://aaif.io/" data-label="visit" target="_blank" rel="noopener noreferrer">
           <img class="black-logo" src="./assets/aaif-black.svg" alt="Agentic AI Foundation" width="165" height="40">
           <img class="white-logo" src="./assets/aaif-white.svg" alt="Agentic AI Foundation" width="165" height="40">
         </a>
-        <a class="community" href="#top">深圳社区</a>
+        <a class="community" href="#top" data-text="community">Shenzhen Community</a>
       </div>
-      <nav aria-label="主导航">
-        <a class="home" href="#architecture" aria-current="location">架构总览</a>
-        <a class="catalog" href="#projects">项目卡片</a>
-        <a href="#example" class="example">协作示例</a>
-        <a class="official" href="https://aaif.io/projects" target="_blank" rel="noopener noreferrer">AAIF 官网<i data-icon="external"></i></a>
+      <nav data-label="navigation">
+        <a class="home" href="#architecture" aria-current="location" data-text="overview">Overview</a>
+        <a class="catalog" href="#projects" data-text="catalog">Projects</a>
+        <a href="#example" class="example" data-text="walkthrough">Walkthrough</a>
+        <a class="official" href="https://aaif.io/projects" target="_blank" rel="noopener noreferrer"><span data-text="official">AAIF website</span><i data-icon="external"></i></a>
         <span class="separator"></span>
-        <a class="repo" href="https://github.com/aaif-shenzhen/aaif-project-architecture" target="_blank" rel="noopener noreferrer" aria-label="本站 GitHub 仓库"><i data-icon="github"></i><span>GitHub</span></a>
-        <button id="theme" type="button" aria-label="切换深色模式"><i data-icon="moon"></i></button>
+        <a class="repo" href="https://github.com/aaif-shenzhen/aaif-project-architecture" target="_blank" rel="noopener noreferrer" data-label="repository"><i data-icon="github"></i><span>GitHub</span></a>
+        <div class="language" role="group" data-label="language">
+          <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme" type="button" aria-label="Switch to dark mode"><i data-icon="moon"></i></button>
       </nav>
     </div>
   </header>
@@ -45,8 +52,8 @@
       <div class="wrap banner">
         <div class="intro">
           <div class="eyebrow" lang="en">AAIF Projects</div>
-          <h1 id="title">Agent 技术栈全景图</h1>
-          <p>从开发规范到训练评测，一图看懂 AAIF 旗下 10 个开源项目的分工与协作。</p>
+          <h1 id="title" data-text="hero">The AI Agent Stack</h1>
+          <p data-text="intro">See how 10 AAIF projects connect agents to models, tools and each other.</p>
         </div>
         <img class="illustration" src="./assets/connections.svg" width="530" height="208" alt="">
       </div>
@@ -55,11 +62,11 @@
     <section class="wrap overview" id="architecture" aria-labelledby="overview-title">
       <figure id="stack">
         <div class="map-top">
-          <h2 id="overview-title">架构总览</h2>
-          <span class="map-hint">点击项目查看详情</span>
+          <h2 id="overview-title" data-text="overview">Overview</h2>
+          <span class="map-hint" data-text="mapHint"></span>
           <div class="map-tools">
-            <span class="legend">能力关系</span><span class="legend optional">可选代理</span>
-            <button id="expand" type="button" aria-haspopup="dialog"><i data-icon="expand"></i><span>放大查看</span></button>
+            <span class="legend" data-text="linkType"></span><span class="legend optional" data-text="optionalProxy"></span>
+            <button id="expand" type="button" aria-haspopup="dialog"></button>
           </div>
         </div>
         <div id="stack-map"></div>
@@ -68,43 +75,43 @@
     </section>
     <dialog id="wide" aria-labelledby="overview-title"></dialog>
 
-    <section class="wrap library" id="projects" aria-label="开源项目">
-      <h2 class="catalog-heading">项目卡片</h2>
+    <section class="wrap library" id="projects" data-label="library">
+      <h2 class="catalog-heading" data-text="catalog">Projects</h2>
       <div class="toolbar">
-        <div id="filters" role="group" aria-label="按项目类别筛选"></div>
+        <div id="filters" role="group" data-label="filters"></div>
         <div class="search">
           <i data-icon="search"></i>
-          <input type="search" id="query" placeholder="搜索项目或能力" aria-label="搜索项目或能力" autocomplete="off" maxlength="120">
+          <input type="search" id="query" data-label="search" autocomplete="off" maxlength="120">
           <kbd aria-hidden="true">/</kbd>
-          <button id="clear" hidden aria-label="清空搜索" type="button"><i data-icon="close"></i></button>
+          <button id="clear" hidden data-label="clear" type="button"><i data-icon="close"></i></button>
         </div>
       </div>
       <p class="sr-only" id="status" role="status"></p>
       <div id="cards"></div>
       <section id="empty" hidden>
         <i data-icon="search"></i>
-        <h2>没有找到匹配的项目</h2>
-        <p>试试“工具”“模型”或“测试”，也可以清除当前筛选。</p>
-        <button type="button" id="reset">显示全部项目</button>
+        <h2 data-text="noMatches"></h2>
+        <p data-text="tryAgain"></p>
+        <button type="button" id="reset" data-text="reset"></button>
       </section>
-      <noscript>请开启 JavaScript 查看交互卡片，也可前往 <a href="https://aaif.io/projects">AAIF 官方项目目录</a>。</noscript>
+      <noscript>Enable JavaScript to explore the map, or visit the <a href="https://aaif.io/projects">AAIF project directory</a>.</noscript>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <div>深圳社区整理 · <a href="https://aaif.io/projects" target="_blank" rel="noopener noreferrer">资料来自 AAIF 与各项目官方文档<i data-icon="external"></i></a>
-        <p>本图谱为社区学习资料。AAIF 名称与标识为 Linux Foundation 的注册商标，详见 <a href="https://aaif.io/brand" target="_blank" rel="noopener noreferrer">AAIF 品牌指南</a>。</p>
+      <div><span data-text="credits"></span> · <a href="https://aaif.io/projects" target="_blank" rel="noopener noreferrer"><span data-text="source"></span><i data-icon="external"></i></a>
+        <p><span data-text="attribution"></span> <a href="https://aaif.io/brand" data-text="guidelines" target="_blank" rel="noopener noreferrer"></a></p>
       </div>
-      <a href="#top">回到顶部<i data-icon="up"></i></a>
+      <a href="#top"><span data-text="top"></span><i data-icon="up"></i></a>
     </div>
   </footer>
 
   <dialog id="detail" aria-labelledby="detail-title">
     <div class="dialog-bar">
       <span id="detail-label"></span>
-      <button type="button" id="copy" aria-label="复制当前链接" title="复制当前链接"><i data-icon="link"></i><span aria-live="polite">复制链接</span></button>
-      <button type="button" id="close" aria-label="关闭详情" autofocus><i data-icon="close"></i></button>
+      <button type="button" id="copy" data-label="copy"><i data-icon="link"></i><span aria-live="polite"></span></button>
+      <button type="button" id="close" data-label="close" autofocus><i data-icon="close"></i></button>
     </div>
     <div id="detail-body"></div>
   </dialog>

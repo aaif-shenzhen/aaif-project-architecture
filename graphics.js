@@ -61,7 +61,7 @@ function diagram({ kind, nodes, arrows, alt }) {
 
   let flow;
   if (kind === 'exchange') {
-    flow = node(56,0,80) + node(276,1,80) +
+    flow = node(56,0,88) + node(276,1,88) +
       line(106,226,51,arrows[0]) + line(226,106,79,'') + label(166,100,arrows[1]);
   } else if (kind === 'chain') {
     flow = node(39,0) + node(166,1,84) + node(291,2,74) +

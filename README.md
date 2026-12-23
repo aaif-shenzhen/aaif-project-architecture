@@ -1,40 +1,50 @@
-# AAIF 项目架构图谱
+# AAIF Project Architecture
 
-[浏览技术栈全景图](https://aaif-shenzhen.github.io/aaif-project-architecture/#architecture) · [查看项目卡片](https://aaif-shenzhen.github.io/aaif-project-architecture/#projects) · [从修复一次失败的测试看项目协作](https://aaif-shenzhen.github.io/aaif-project-architecture/#example)
+**English** · [简体中文](README.zh-CN.md)
 
-AAIF 深圳社区整理的中文入门指南。每张卡片配有简化架构图，展开后可查看工作原理、使用场景、相近项目的区别和一手资料。支持搜索、按类别筛选、深色模式和详情链接分享。
+[Explore the agent stack](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#architecture) · [Browse the project cards](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#projects) · [Walk through a failing test](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#example)
 
-总图以 Goose 为智能体应用示例，按职责展示指令与技能、智能体应用、交互协议、运行与评测、网关治理。实线表示能力之间的联系，虚线表示可选代理。图示不要求同时部署全部项目，也不代表 Goose 原生集成了图中所有协议。点选节点即可查看相应项目的详细说明。
+This guide from the AAIF Shenzhen community maps 10 open source projects to the jobs they do in an AI agent system. Select any project to see a diagram, a short explanation, a practical example and a comparison with a related project. Each card links to the original documentation and source code.
 
-| 类别 | 项目 | 解决的问题 |
+Goose illustrates the role of an agent. Solid lines show how capabilities fit together. Dashed lines show where an optional proxy can manage traffic. Pick the components that fit your use case and check their documentation for supported integrations.
+
+| Category | Project | What does it help you do? |
 | --- | --- | --- |
-| 交互协议 | [MCP](https://aaif-shenzhen.github.io/aaif-project-architecture/#mcp) | 如何让 AI 应用访问外部工具和数据？ |
-| 交互协议 | [A2A](https://aaif-shenzhen.github.io/aaif-project-architecture/#a2a) | 如何把任务交给另一个智能体？ |
-| 智能体应用 | [Goose](https://aaif-shenzhen.github.io/aaif-project-architecture/#goose) | 如何让模型使用本地工具完成任务？ |
-| 开发规范 | [AGENTS.md](https://aaif-shenzhen.github.io/aaif-project-architecture/#agents) | 如何告诉编程助手项目的构建方式和工作约定？ |
-| 开发规范 | [Agent Skills](https://aaif-shenzhen.github.io/aaif-project-architecture/#skills) | 如何让助手复用一套工作流程？ |
-| 交互协议 | [Open Responses](https://aaif-shenzhen.github.io/aaif-project-architecture/#responses) | 如何用统一格式与不同模型服务交互？ |
-| 网关治理 | [Agent Router](https://aaif-shenzhen.github.io/aaif-project-architecture/#router) | 如何基于 Envoy 分配模型请求和使用配额？ |
-| 网关治理 | [agentgateway](https://aaif-shenzhen.github.io/aaif-project-architecture/#gateway) | 如何统一管理对模型、工具和智能体的访问？ |
-| 运行与评测 | [OpenSandbox](https://aaif-shenzhen.github.io/aaif-project-architecture/#sandbox) | 在哪里隔离运行生成的代码？ |
-| 运行与评测 | [OpenEnv](https://aaif-shenzhen.github.io/aaif-project-architecture/#openenv) | 如何让智能体在可重复的环境里训练和评测？ |
+| Protocols | [MCP](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#mcp) | Connect AI apps to tools and data sources. |
+| Protocols | [A2A](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#a2a) | Delegate a task to another agent and track the result. |
+| Agents | [Goose](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#goose) | Run a local agent that can edit files and test changes. |
+| Guidance | [AGENTS.md](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#agents) | Tell coding agents how to work in a repository. |
+| Guidance | [Agent Skills](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#skills) | Package instructions, scripts and templates for reuse. |
+| Protocols | [Open Responses](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#responses) | Exchange messages and tool calls with different model providers in one format. |
+| Gateways | [Agent Router](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#router) | Route requests and manage quotas through Envoy. |
+| Gateways | [agentgateway](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#gateway) | Manage access to models, tools and agents through one proxy. |
+| Environments | [OpenSandbox](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#sandbox) | Run generated code in an isolated environment. |
+| Environments | [OpenEnv](https://aaif-shenzhen.github.io/aaif-project-architecture/?lang=en#openenv) | Train and evaluate agents on repeatable tasks. |
 
-## 开发与发布
+## Language and sharing
 
-站点使用原生 HTML、CSS、JavaScript 和 SVG，无需构建。直接打开 `index.html` 即可预览。也可在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 后访问 [本地站点](http://127.0.0.1:8000/)。
+The site opens in English on your first visit. Use **EN** or **中文** in the navigation bar, an open project or the enlarged map to switch languages. The browser remembers your choice. Search accepts both English and Chinese and keeps your query and filters when you switch.
 
-- `projects.js` 保存项目介绍、步骤、示例、架构节点和来源。
-- `graphics.js` 绘制架构图和界面图标。
-- `app.js` 管理筛选、搜索和详情视图。
-- `stack.js` 和 `stack.css` 负责交互式总图、项目关系提示与放大查看。
-- `styles.css` 管理响应式布局与主题。
+Use `?lang=en` or `?lang=zh` to open a specific language. **Copy link** in a project or walkthrough includes the current language and section.
 
-GitHub Pages 从 `main` 分支根目录发布。提交到该分支后由 GitHub 自动更新。
+## Development and publishing
 
-## 资料与许可
+The site uses HTML, CSS, JavaScript and SVG. No build step is required. Open `index.html` directly, or run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and visit [the local site](http://127.0.0.1:8000/).
 
-项目名单和各项目标识来自 [AAIF 项目目录](https://aaif.io/projects) 所列的公开资源。OpenEnv 使用其[官方文档的小尺寸 SVG 图标](https://github.com/openenv/OpenEnv/blob/main/docs/pages/favicon.svg)。每个项目的详情页均链接到项目官方资料和代码仓库。分类、架构简图与协作示例由社区为帮助理解而整理，具体能力和兼容性以各项目文档为准。
+- `projects.js` defines stable IDs, categories, diagram structure and source links.
+- `locales/en.js` and `locales/zh.js` contain interface text and project descriptions. Update both when adding a project.
+- `i18n.js` handles language preferences, switching and bilingual search.
+- `graphics.js` draws the project diagrams and icons.
+- `app.js` renders cards, search results and project details.
+- `stack.js` and `stack.css` handle the interactive map and its enlarged view.
+- `styles.css` defines responsive layouts and themes.
 
-站点代码使用 [MIT 许可证](LICENSE)。各项目名称、商标及标识归相应权利人所有。
+GitHub Pages publishes from the root of the `main` branch. Pushing to that branch updates the site automatically.
 
-页头使用 [AAIF 官方品牌素材包](https://aaif.io/brand) 的黑白两版主标识，链接到基金会官网。AAIF 名称与标识为 Linux Foundation 的注册商标。英文字体 [Instrument Sans](https://github.com/google/fonts/tree/main/ofl/instrumentsans) 使用 [SIL Open Font License 1.1](assets/InstrumentSans-OFL.txt)。
+## Sources and licenses
+
+The project list and logos come from the [AAIF project directory](https://aaif.io/projects) and linked resources. OpenEnv uses the [SVG icon from its documentation](https://github.com/openenv/OpenEnv/blob/main/docs/pages/favicon.svg). The categories, simplified diagrams and walkthrough are community explanations. Consult the individual projects for implementation details and compatibility.
+
+The site code is available under the [MIT License](LICENSE). Project names, logos and trademarks belong to their respective owners.
+
+The header links to the foundation and uses the black and white primary logos from the [AAIF brand kit](https://aaif.io/brand). AAIF and its logo are registered trademarks of the Linux Foundation. [Instrument Sans](https://github.com/google/fonts/tree/main/ofl/instrumentsans) is distributed under the [SIL Open Font License 1.1](assets/InstrumentSans-OFL.txt).
